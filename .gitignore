@@ -1,0 +1,12 @@
+node_modules/
+public/
+db.json
+.deploy_git/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+offline/
+.deploy*/
+*.bundle

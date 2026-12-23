@@ -1,0 +1,42 @@
+name: 真新镇 · 构建与发布
+
+on:
+  push:
+    branches: [hexo-source]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 构建并检查站内链接
+    if: github.ref == 'refs/heads/hexo-source' && github.repository == '50er/50er.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: 安装锁定版本的依赖
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: 从 Markdown 生成网站
+        run: npm run build
+        env:
+          TZ: Asia/Shanghai
+      - name: 检查页面、图片、链接和锚点
+        run: npm run check
+      - name: 上传生成的静态文件
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ./public
+          retention-days: 1

@@ -1,0 +1,64 @@
+# 真新镇 · 站点信息
+title: 真新镇
+subtitle: ""
+description: 纯白开始的颜色
+author: 50er
+language: zh-Hans
+timezone: Asia/Shanghai
+
+# GitHub Pages 地址
+url: https://50er.github.io
+root: /
+permalink: :year/:month/:day/:title/
+pretty_urls:
+  trailing_index: false
+  trailing_html: true
+
+source_dir: source
+public_dir: public
+archive_dir: archives
+category_dir: categories
+tag_dir: tags
+tag_map:
+  "C++": C
+new_post_name: :title.md
+default_layout: post
+render_drafts: false
+post_asset_folder: false
+future: true
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+per_page: 10
+pagination_dir: page
+index_generator:
+  path: ""
+  per_page: 10
+  order_by: -date
+archive_generator:
+  per_page: 10
+  yearly: true
+  monthly: true
+
+# 跟原站一样保留单行换行、代码行号和大小写。
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ""
+  strip_indent: false
+  wrap: true
+  hljs: false
+marked:
+  gfm: true
+  breaks: true
+  smartypants: false
+  modifyAnchors: 0
+  headerIds: true
+  descriptionLists: false
+external_link:
+  enable: true
+  field: post
+  exclude: []
+theme: next
+# GitHub Actions 负责发布，Hexo 只负责生成静态文件。
+deploy: {}
