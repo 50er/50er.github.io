@@ -13,7 +13,7 @@
     {% endif %}
     <div class="sidebar-inner">
 
-      {% set display_toc = is_post and theme.toc.enable or is_page and theme.toc.enable %}
+      {% set display_toc = (is_post or is_page()) and theme.toc.enable %}
 
       {% if display_toc and toc(page.content).length > 1 %}
         <ul class="sidebar-nav motion-element">
@@ -31,7 +31,7 @@
           <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
             {% if theme.avatar %}
               <img class="site-author-image" itemprop="image"
-                src="{{ url_for( theme.avatar | default(theme.images + '/avatar.gif') ) }}"
+                src="{{ url_for( theme.avatar | default(theme.images + '/avatar.gif', true) ) }}"
                 alt="{{ theme.author }}" />
             {% endif %}
               <p class="site-author-name" itemprop="name">{{ theme.author }}</p>
@@ -84,9 +84,9 @@
 
           </nav>
 
-          {% if theme.rss %}
+          {% set rss = theme.rss or (config.feed.path if theme.rss === '' and config.feed) %}{% if rss %}
             <div class="feed-link motion-element">
-              <a href="{{ url_for(theme.rss) }}" rel="alternate">
+              <a href="{{ url_for(rss) }}" rel="alternate">
                 <i class="fa fa-rss"></i>
                 RSS
               </a>
@@ -99,7 +99,7 @@
                   <span class="links-of-author-item">
                     <a href="{{ link.split('||')[0] | trim }}" target="_blank" title="{{ name }}">
                       {% if theme.social_icons.enable %}
-                        <i class="fa fa-fw fa-{{ link.split('||')[1] | trim | default('globe') }}"></i>{#
+                        <i class="fa fa-fw fa-{{ link.split('||')[1] | trim | default('globe', true) }}"></i>{#
                     #}{% endif %}{#
                       #}{% if not theme.social_icons.icons_only %}{#
                         #}{{ name }}{#
@@ -121,9 +121,9 @@
 
           {# Blogroll #}
           {% if theme.links %}
-            <div class="links-of-blogroll motion-element {{ "links-of-blogroll-" + theme.links_layout | default('inline') }}">
+            <div class="links-of-blogroll motion-element {{ "links-of-blogroll-" + theme.links_layout | default('inline', true) }}">
               <div class="links-of-blogroll-title">
-                <i class="fa  fa-fw fa-{{ theme.links_icon | default('globe') | lower }}"></i>
+                <i class="fa  fa-fw fa-{{ theme.links_icon | default('globe', true) | lower }}"></i>
                 {{ theme.links_title }}
               </div>
               <ul class="links-of-blogroll-list">
@@ -136,7 +136,7 @@
             </div>
           {% endif %}
 
-          {% include '../_custom/sidebar.swig' %}
+          {% include '_custom/sidebar.njk' %}
         </div>
       </section>
 
@@ -145,16 +145,16 @@
         <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
           <div class="post-toc">
 
-            {% if page.toc_number === undefined %}
-              {% set toc = toc(page.content, { "class": "nav", list_number: theme.toc.number }) %}
+            {% if page.toc_number is undefined %}
+              {% set toc_markup = toc(page.content, { "class": "nav", list_number: theme.toc.number }) %}
             {% else %}
-              {% set toc = toc(page.content, { "class": "nav", list_number: page.toc_number }) %}
+              {% set toc_markup = toc(page.content, { "class": "nav", list_number: page.toc_number }) %}
             {% endif %}
 
-            {% if toc.length <= 1 %}
+            {% if toc_markup.length <= 1 %}
               <p class="post-toc-empty">{{ __('post.toc_empty') }}</p>
             {% else %}
-              <div class="post-toc-content">{{ next_toc_links(toc) }}</div>
+              <div class="post-toc-content">{{ next_toc_links(toc_markup) }}</div>
             {% endif %}
 
           </div>

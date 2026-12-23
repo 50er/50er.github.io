@@ -7,12 +7,12 @@
 
 <html class="{{ html_class | lower }}" lang="{{ config.language }}">
 <head>
-  {% include '_partials/head.swig' %}
+  {% include '_partials/head.njk' %}
   <title>{% block title %}{% endblock %}</title>
-  {% include '_third-party/analytics/index.swig' %}
+  {% include '_third-party/analytics/index.njk' %}
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" lang="{{ page.lang || page.language || config.language }}">
+<body itemscope itemtype="http://schema.org/WebPage" lang="{{ page.lang or page.language or config.language }}">
 
   {% set container_class = "container " %}
   {% if theme.sidebar.position %}
@@ -23,7 +23,7 @@
     <div class="headband"></div>
 
     <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"> {%- include '_partials/header.swig' %} </div>
+      <div class="header-inner"> {%- include '_partials/header.njk' %} </div>
     </header>
 
     <main id="main" class="main">
@@ -32,8 +32,8 @@
           <div id="content" class="content">
             {% block content %}{% endblock %}
           </div>
-          {% include '_third-party/duoshuo-hot-articles.swig' %}
-          {% include '_partials/comments.swig' %}
+          {% include '_third-party/duoshuo-hot-articles.njk' %}
+          {% include '_partials/comments.njk' %}
         </div>
         {% if theme.sidebar.display !== 'remove' %}
           {% block sidebar %}{% endblock %}
@@ -43,8 +43,8 @@
 
     <footer id="footer" class="footer">
       <div class="footer-inner">
-        {% include '_partials/footer.swig' %}
-        {% include '_third-party/analytics/analytics-with-widget.swig' %}
+        {% include '_partials/footer.njk' %}
+        {% include '_third-party/analytics/analytics-with-widget.njk' %}
         {% block footer %}{% endblock %}
       </div>
     </footer>
@@ -68,25 +68,25 @@
 
   </div>
 
-  {% include '_scripts/vendors.swig' %}
-  {% include '_scripts/commons.swig' %}
+  {% include '_scripts/vendors.njk' %}
+  {% include '_scripts/commons.njk' %}
 
-  {% set scheme_script = '_scripts/schemes/' + theme.scheme | lower + '.swig' %}
+  {% set scheme_script = '_scripts/schemes/' + theme.scheme | lower + '.njk' %}
   {% include scheme_script %}
 
   {% block script_extra %}{% endblock %}
 
-  {% include '_scripts/boostrap.swig' %}
+  {% include '_scripts/boostrap.njk' %}
 
-  {% include '_third-party/comments/index.swig' %}
-  {% include '_third-party/search/index.swig' %}
-  {% include '_third-party/analytics/lean-analytics.swig' %}
-  {% include '_third-party/analytics/firestore.swig' %}
-  {% include '_third-party/seo/baidu-push.swig' %}
-  {% include '_third-party/needsharebutton.swig' %}
-  {% include '_third-party/rating.swig' %}
-  {% include '_third-party/mathjax.swig' %}
-  {% include '_third-party/scroll-cookie.swig' %}
-  {% include '_third-party/exturl.swig' %}
+  {% include '_third-party/comments/index.njk' %}
+  {% include '_third-party/search/index.njk' %}
+  {% include '_third-party/analytics/lean-analytics.njk' %}
+  {% include '_third-party/analytics/firestore.njk' %}
+  {% include '_third-party/seo/baidu-push.njk' %}
+  {% include '_third-party/needsharebutton.njk' %}
+  {% include '_third-party/rating.njk' %}
+  {% include '_third-party/mathjax.njk' %}
+  {% include '_third-party/scroll-cookie.njk' %}
+  {% include '_third-party/exturl.njk' %}
 </body>
 </html>

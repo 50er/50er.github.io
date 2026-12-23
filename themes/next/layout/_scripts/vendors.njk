@@ -1,0 +1,31 @@
+{# Reset `window.Promise` when it was not a function. #}
+{# IE refers the element whose id is `Promise` as `window.Promise`, this causes Velocity throwing an exception #}
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+{% set js_vendors = {
+  jquery: 'jquery/index.js?v=3.7.1',
+  fastclick: 'fastclick/lib/fastclick.min.js?v=1.0.6',
+  lazyload: 'jquery_lazyload/jquery.lazyload.js?v=1.9.7',
+  velocity: 'velocity/velocity.min.js?v=1.2.1',
+  velocity_ui: 'velocity/velocity.ui.min.js?v=1.2.1',
+  fancybox: theme.fancybox and 'fancybox/source/jquery.fancybox.pack.js?v=2.1.5',
+  canvas_nest: theme.canvas_nest and 'canvas-nest/canvas-nest.min.js',
+  three: (theme.three_waves or theme.canvas_lines or theme.canvas_sphere) and 'three/three.min.js',
+  three_waves: theme.three_waves and 'three/three-waves.min.js',
+  canvas_lines: theme.canvas_lines and 'three/canvas_lines.min.js',
+  canvas_sphere: theme.canvas_sphere and 'three/canvas_sphere.min.js',
+  canvas_ribbon: theme.canvas_ribbon.enable and theme.scheme === 'Pisces' and 'canvas-ribbon/canvas-ribbon.js'
+} %}
+
+{% for name, internal in js_vendors %}{% if internal %}
+  {% set internal_script = url_for(theme.vendors._internal) + '/' + internal %}
+  {% if name == 'canvas_ribbon' %}
+    <script id="ribbon" type="text/javascript" size="{{ theme.canvas_ribbon.size }}" alpha="{{ theme.canvas_ribbon.alpha }}"  zIndex="{{theme.canvas_ribbon.zIndex }}" src="{{ theme.vendors[name] | default(internal_script, true) }}"></script>
+  {% else %}
+    <script type="text/javascript" src="{{ theme.vendors[name] | default(internal_script, true) }}"></script>
+  {% endif %}
+{% endif %}{% endfor %}

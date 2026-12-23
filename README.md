@@ -39,4 +39,4 @@ tags: ["随笔"]
 
 可选的本地预览使用 Node.js 24。先执行 `npm ci --ignore-scripts`，再执行 `npm start`。需要手动验证时执行 `npm run build` 和 `npm run check`。
 
-主题基于 [NexT 5.1.4](https://github.com/iissnan/hexo-theme-next/tree/v5.1.4) 的 Mist 方案，附 [MIT 许可](themes/next/LICENSE)。
+主题基于 [NexT 5.1.4](https://github.com/iissnan/hexo-theme-next/tree/v5.1.4) 的 Mist 方案，已迁移到 Hexo 自带的 Nunjucks 模板引擎，附 [MIT 许可](themes/next/LICENSE)。

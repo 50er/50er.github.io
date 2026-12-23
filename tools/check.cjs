@@ -27,9 +27,13 @@ for (const f of files) {
 }
 let links = 0, anchors = 0;
 for (const [f, { text }] of pages) {
-  const all = text.matchAll(/<(?:a|link|script|img|source)\b[^>]*?\s(?:href|src)="([^"]+)"/gi);
-  for (const match of all) {
-    const value = match[1];
+  const all = text.matchAll(/<(a|link|script|img|source)\b[^>]*?\s(?:href|src)\s*=\s*(["'])(.*?)\2/gi);
+  for (const [, tag, , raw] of all) {
+    const value = raw.trim();
+    if (!value) {
+      if (tag.toLowerCase() !== 'a') errors.push(f + ' 中的 <' + tag + '> 资源地址为空');
+      continue;
+    }
     try {
       const url = new URL(value, origin + '/' + f);
       if (url.origin !== origin) continue;

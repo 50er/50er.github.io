@@ -1,6 +1,6 @@
 {% macro render(post) %}
 
-  <article class="post post-type-{{ post.type | default('normal') }}" itemscope itemtype="http://schema.org/Article">
+  <article class="post post-type-{{ post.type | default('normal', true) }}" itemscope itemtype="http://schema.org/Article">
     <header class="post-header">
 
       <{% if theme.seo %}h3{% else %}h2{% endif %} class="post-title">
@@ -14,7 +14,7 @@
               {% if post.type === 'picture' %}
                 {{ post.content }}
               {% else %}
-                <span itemprop="name">{{ post.title | default(__('post.untitled')) }}</span>
+                <span itemprop="name">{{ post.title | default(__('post.untitled'), true) }}</span>
               {% endif %}
             </a>
         {% endif %}

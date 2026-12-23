@@ -1,5 +1,5 @@
-{% extends '_layout.swig' %}
-{% import '_macro/sidebar.swig' as sidebar_template %}
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
 
   {% block title %}{#
   #}{% set page_title_suffix = ' | ' + config.title %}{#
@@ -22,11 +22,11 @@
     {### PAGE BLOCK ###}
     {##################}
     <div class="post-block page">
-      {% include '_partials/page-header.swig' %}
+      {% include '_partials/page-header.njk' %}
       {#################}
       {### PAGE BODY ###}
       {#################}
-      <div class="post-body{% if theme.han %} han-init-context{% endif %}{% if page.direction && page.direction.toLowerCase() === 'rtl' %} rtl{% endif %}">
+      <div class="post-body{% if theme.han %} han-init-context{% endif %}{% if page.direction and page.direction.toLowerCase() === 'rtl' %} rtl{% endif %}">
         {# tagcloud page support #}
         {% if page.type === "tags" %}
           <div class="tag-cloud">
@@ -66,5 +66,5 @@
 {% endblock %}
 
 {% block script_extra %}
-  {% include '_scripts/pages/post-details.swig' %}
+  {% include '_scripts/pages/post-details.njk' %}
 {% endblock %}

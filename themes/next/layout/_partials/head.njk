@@ -63,7 +63,7 @@
   <link href="{{ fancybox_css_uri }}" rel="stylesheet" type="text/css" />
 {% endif %}
 
-{% include "./head/external-fonts.swig" %}
+{% include '_partials/head/external-fonts.njk' %}
 
 {% set font_awesome_uri = url_for(theme.vendors._internal + '/font-awesome/css/font-awesome.min.css?v=4.6.2') %}
 {% if theme.vendors.fontawesome %}
@@ -95,17 +95,17 @@
 {% if page.keywords %}
   <meta name="keywords" content="{{ page.keywords }}" />
 {% elif page.tags and page.tags.length %}
-  <meta name="keywords" content="{% for tag in page.tags %}{{ tag.name }},{% endfor %}" />
+  <meta name="keywords" content="{% for tag in page.tags | toarray %}{{ tag.name }},{% endfor %}" />
 {% elif theme.keywords %}
   <meta name="keywords" content="{{ theme.keywords }}" />
 {% endif %}
 
 
-{% if theme.rss === '' and config.feed and config.feed.path %}
-  {% set theme.rss = config.feed.path %}
+{% set rss = theme.rss %}{% if theme.rss === '' and config.feed and config.feed.path %}
+  {% set rss = config.feed.path %}
 {% endif %}
-{% if theme.rss %}
-  <link rel="alternate" href="{{ url_for(theme.rss) }}" title="{{ config.title }}" type="application/atom+xml" />
+{% if rss %}
+  <link rel="alternate" href="{{ url_for(rss) }}" title="{{ config.title }}" type="application/atom+xml" />
 {% endif %}
 
 
@@ -132,20 +132,20 @@
     root: '{{ theme.root }}',
     scheme: '{{ theme.scheme }}',
     version: '{{ theme.version }}',
-    sidebar: {{ theme.sidebar | json_encode }},
+    sidebar: {{ theme.sidebar | safedump }},
     fancybox: {{ theme.fancybox }},
     tabs: {{ theme.tabs.enable }},
-    motion: {{ theme.motion | json_encode }},
+    motion: {{ theme.motion | safedump }},
     duoshuo: {
       userId: '{{ theme.duoshuo_info.user_id | default() }}',
-      author: '{{ theme.duoshuo_info.admin_nickname | default(__('author'))}}'
+      author: '{{ theme.duoshuo_info.admin_nickname | default(__('author'), true)}}'
     },
     algolia: {
       applicationID: '{{ theme.algolia.applicationID }}',
       apiKey: '{{ theme.algolia.apiKey }}',
       indexName: '{{ theme.algolia.indexName }}',
-      hits: {{ theme.algolia_search.hits | json_encode }},
-      labels: {{ theme.algolia_search.labels | json_encode }}
+      hits: {{ theme.algolia_search.hits | safedump }},
+      labels: {{ theme.algolia_search.labels | safedump }}
     }
   };
 </script>
@@ -155,4 +155,4 @@
   <link rel="canonical" href="{{ config.url }}/{{ page.canonical_path.replace('index.html', '') }}"/>
 {% endif %}
 
-{% include 'head/custom-head.swig' %}
+{% include '_partials/head/custom-head.njk' %}
